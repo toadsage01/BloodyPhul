@@ -13,17 +13,21 @@
   --color-lilac: #9c6b9e;
   --color-crimson: #a82540;
   --color-cream: #f9f4e8;
+  --color-cornflower: #557396;
+  --color-blush: #d9a39a;
 
   --font-display: var(--font-shrikhand), "Georgia", serif;
   --font-groovy: var(--font-modak), "Georgia", serif;
+  --font-fraunces: var(--font-fraunces), "Georgia", serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-courier), ui-monospace, monospace;
   --font-gur: var(--font-gurmukhi), sans-serif;
   --font-deva: var(--font-tiro), serif;
 
-  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
   --animate-spin-slow: spin 24s linear infinite;
   --animate-sway: sway 7s ease-in-out infinite;
+  --animate-kenburns: kenburns 26s ease-in-out infinite alternate;
 }
 
 @keyframes marquee {
@@ -42,6 +46,15 @@
   }
   50% {
     transform: rotate(2.5deg);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
   }
 }
 

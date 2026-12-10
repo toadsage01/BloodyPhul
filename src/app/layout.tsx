@@ -6,8 +6,12 @@ import {
   Courier_Prime,
   Noto_Sans_Gurmukhi,
   Tiro_Devanagari_Hindi,
+  Fraunces,
 } from "next/font/google";
 import "./globals.css";
+import { BRAND } from "@/lib/config";
+import { CartProvider } from "@/lib/cart-context";
+import { VoiceProvider } from "@/components/VoiceProvider";
 
 const shrikhand = Shrikhand({
   weight: "400",
@@ -53,16 +57,44 @@ const tiro = Tiro_Devanagari_Hindi({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bloodyphool.example.com"), // TODO owner: set the real domain
-  title: "Bloody Phool — फूल जो मुरझाएँ नहीं",
+  metadataBase: new URL(BRAND.domain),
+  title: {
+    default: "Bloody Phool — फूल जो मुरझाएँ नहीं",
+    template: "%s · Bloody Phool",
+  },
   description:
-    "Recycled plastic fibre, bent by hand into flowers that never wilt. Made for the phuls — फूल, not fools. From the Himalayas, with love.",
+    "Handmade flowers of recycled plastic fibre, bent petal by petal in the Himalayan foothills. Sunflower, gulab, tulip, lily, sadabahar, gerbera — the guldasta that never wilts. Made for the phuls.",
+  keywords: [
+    "chenille flowers",
+    "pipe cleaner flowers",
+    "handmade bouquet",
+    "recycled plastic flowers",
+    "never wilt flowers",
+    "Uttarakhand craft",
+    "Phool Dei",
+  ],
   openGraph: {
     title: "Bloody Phool — फूल जो मुरझाएँ नहीं",
     description:
-      "Handmade flowers from recycled plastic fibre. Sunflower, gulab, tulip, lily, sadabahar, gerbera — the guldasta that never wilts.",
-    images: ["/images/poster-phooldei.webp"],
+      "The guldasta that never wilts. Six handmade blooms, bent from recycled plastic fibre in the Himalayan foothills.",
+    images: [
+      { url: "/images/hero-valley.webp", width: 1344, height: 768, alt: "A Himalayan valley in spring" },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bloody Phool — फूल जो मुरझाएँ नहीं",
+    description:
+      "Handmade flowers of recycled plastic fibre. Never watered, never wilting, never sorry.",
+    images: ["/images/hero-valley.webp"],
   },
 };
 
@@ -72,9 +104,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${shrikhand.variable} ${modak.variable} ${newsreader.variable} ${courier.variable} ${gurmukhi.variable} ${tiro.variable}`}
+      className={`${shrikhand.variable} ${modak.variable} ${newsreader.variable} ${courier.variable} ${gurmukhi.variable} ${tiro.variable} ${fraunces.variable}`}
     >
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <VoiceProvider>
+          <CartProvider>{children}</CartProvider>
+        </VoiceProvider>
+      </body>
     </html>
   );
 }

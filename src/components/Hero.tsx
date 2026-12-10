@@ -1,96 +1,97 @@
+import FieldHud from "./FieldHud";
 import Stamp from "./Stamp";
-import Reveal from "./Reveal";
-import { Flower } from "./Flower";
 
-/** The newspaper lede: headline, two-column body, taped field photo + field notes. */
+/** The panorama hero: a Himalayan spring, the wordmark's big brother, field-notes HUD. */
 export default function Hero() {
   return (
-    <section className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-16">
-      <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-        <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.3em] text-riso">
-            THE LEDE — ख़बर जो सबसे ज़रूरी है
+    <section className="relative">
+      <div className="relative h-[74vh] max-h-[900px] min-h-[560px] overflow-hidden bg-paper2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/hero-valley.webp"
+          alt="A vintage travel-poster illustration of a Himalayan valley in spring: terraced green meadows, snow-capped peaks, a stone hut, red poppies and blue cornflowers"
+          className="absolute inset-0 h-full w-full animate-kenburns object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(246,239,223,0.92) 0%, rgba(246,239,223,0.55) 34%, rgba(246,239,223,0.06) 58%, rgba(246,239,223,0.5) 100%)",
+          }}
+          aria-hidden="true"
+        />
+
+        {/* headline over the sky */}
+        <div className="absolute left-4 top-[13%] max-w-[680px] pr-4 sm:left-8 sm:top-[15%]">
+          <p className="font-mono text-[10px] font-bold tracking-[0.3em] text-riso">
+            THE FOLIO — अंक №02 · चैत्र EDITION
           </p>
-          <h1 className="mt-4 font-display text-[clamp(2.6rem,6.5vw,4.9rem)] leading-[1.02]">
-            Phool,
-            <br />
-            not fools.
+          <h1 className="mt-3 font-fraunces text-[clamp(2.9rem,7.6vw,6.2rem)] leading-[0.92] tracking-[-0.02em] text-ink">
+            Phool, <em>not</em> fools.
           </h1>
-          <p className="mt-4 font-deva text-xl italic text-inksoft md:text-2xl">
-            ब्लडी फूल — ये <span className="font-display not-italic text-crimson">फूल</span> हैं, fool नहीं।
+          <p className="mt-2.5 font-deva text-[clamp(1.05rem,2.2vw,1.45rem)] italic text-ink/80">
+            फूल, fool नहीं।
           </p>
-          <div className="cols-2 mt-7 font-serif text-[15.5px] leading-[1.75] text-inksoft md:text-[16.5px]">
-            <p>
-              Somewhere between a Punjabi joke and a Garhwali blessing, a small
-              workshop in the Himalayan foothills bends recycled plastic fibre —
-              the very material we throw away — into flowers that refuse to
-              die. <em>फूल जो मुरझाएँ नहीं। ਫੁੱਲ ਜੋ ਮੁਰਝਾਏ ਨਹੀਂ।</em>
-            </p>
-            <p className="mt-4">
-              Every sunflower, gulab and tulip is wrapped, twisted and shaped by
-              hand, tied in newspaper-print paper with a red ribbon — the same
-              way makhans were wrapped in your grandmother&apos;s market. No
-              water, no wilting, no pollen, no goodbye. Just a bouquet with a
-              lifetime warranty against <em>murjhapan</em>.
-            </p>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <p className="mt-4 max-w-[440px] font-serif text-[15px] leading-[1.75] text-inksoft md:text-[16px]">
+            Handmade flowers of recycled plastic fibre, bent petal by petal in
+            the Himalayan foothills. They never wilt. They never apologise.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
-              href="#guldasta"
-              className="stamp-border bg-ink px-6 py-3 font-mono text-[12px] font-bold tracking-[0.2em] text-paper transition-transform hover:-rotate-1 hover:scale-[1.03]"
+              href="/shop"
+              className="stamp-border bg-ink px-5 py-2.5 font-mono text-[11px] font-bold tracking-[0.2em] text-paper transition-transform hover:-rotate-1 hover:scale-[1.02]"
             >
               BROWSE THE GULDASTA →
             </a>
             <a
-              href="#phooldei"
-              className="rule font-mono text-[12px] tracking-[0.2em] text-inksoft hover:text-ink"
+              href="/phool-dei"
+              className="rule font-mono text-[11px] font-bold tracking-[0.2em] text-ink transition-colors hover:text-riso"
             >
-              फूलदेई — WHERE IT STARTED
+              THE PHOOLDEI EDIT
             </a>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={120} className="relative">
-          <div className="relative mx-auto max-w-[380px] rotate-2">
-            <div className="tape stamp-border relative border-2 border-ink bg-cream p-3 shadow-[6px_8px_0_rgba(36,30,22,0.15)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/bouquet-sunflower-wrap.webp"
-                alt="A hand with henna holding a pipe-cleaner sunflower bouquet wrapped in newspaper print paper with a red ribbon"
-                className="block aspect-[4/5] w-full object-cover"
-              />
-              <p className="mt-3 flex items-baseline justify-between font-mono text-[10px] tracking-[0.18em] text-inksoft">
-                <span>FIG. 01 — THE SUNFLOWER GULDASTA</span>
-                <span>RAW · WRAPPED · TIED</span>
-              </p>
-            </div>
-            <Stamp className="absolute -right-7 -top-9 h-28 w-28 text-riso md:-right-10 md:h-32 md:w-32" />
+        {/* field notes, pinned to the picture */}
+        <div className="absolute right-4 top-[14%] hidden max-w-[190px] lg:block xl:right-10">
+          <div className="border border-ink/25 bg-paper/85 p-3 backdrop-blur-[1px]">
+            <FieldHud
+              align="right"
+              rows={[
+                { label: "STATE", lines: ["UTTARAKHAND · INDIA"] },
+                { label: "ELEVATION", lines: ["3,600 M"] },
+                { label: "SEASON", lines: ["ALWAYS"] },
+              ]}
+            />
           </div>
+        </div>
 
-          {/* field notes card */}
-          <div className="mx-auto mt-8 max-w-[380px] border-y border-ink/30 py-4 font-mono text-[10.5px] leading-[1.9] tracking-[0.14em] text-inksoft">
-            <div className="grid grid-cols-2 gap-x-6">
-              <p>
-                COORDINATES
-                <br />
-                <span className="text-ink">30°43&apos;N · 79°36&apos;E</span>
-                <br />
-                VALLEY OF FLOWERS
-              </p>
-              <p className="text-right">
-                STATE
-                <br />
-                <span className="text-ink">UTTARAKHAND · INDIA</span>
-                <br />
-                SEASON — <span className="text-ink">ALWAYS</span>
-              </p>
-            </div>
+        <div className="absolute bottom-[104px] left-4 hidden max-w-[190px] lg:block xl:left-10">
+          <div className="border border-ink/25 bg-paper/85 p-3 backdrop-blur-[1px]">
+            <FieldHud
+              rows={[
+                { label: "COORDINATES", lines: ["30°43′N · 79°36′E", "VALLEY OF FLOWERS"] },
+                { label: "WEATHER", lines: ["PERPETUAL SPRING"] },
+              ]}
+            />
           </div>
-        </Reveal>
+        </div>
+
+        {/* mobile field note */}
+        <div className="absolute bottom-12 right-4 border border-ink/25 bg-paper/85 px-3 py-2 font-mono text-[9px] tracking-[0.18em] text-inksoft lg:hidden">
+          30°43′N · 79°36′E — PERPETUAL SPRING
+        </div>
+
+        <Stamp
+          className="absolute -bottom-2 right-4 z-10 hidden h-24 w-24 text-riso md:block lg:right-10"
+          centerLabel="देहरी"
+        />
+
+        <div className="absolute inset-x-0 bottom-3 flex items-end justify-between px-4 font-mono text-[9px] tracking-[0.28em] text-inksoft sm:px-8">
+          <span>SCROLL — नीचे ↓</span>
+          <span className="hidden sm:block">BLOODY PHOOL · EST. CHAITRA</span>
+        </div>
       </div>
-
-      <Flower className="pointer-events-none absolute -left-6 top-40 hidden h-10 w-10 text-lilac lg:block" />
-      <Flower className="pointer-events-none absolute bottom-24 left-1/2 hidden h-8 w-8 text-sunflower xl:block" />
     </section>
   );
 }
