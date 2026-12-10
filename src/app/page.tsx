@@ -1,56 +1,42 @@
-import Masthead from "@/components/Masthead";
-import Ticker from "@/components/Ticker";
-import Hero from "@/components/Hero";
-import Lede from "@/components/Lede";
-import Reveal from "@/components/Reveal";
-import CatalogueGrid from "@/components/CatalogueGrid";
-import WordGarden from "@/components/WordGarden";
-import PhoolDeiBand from "@/components/PhoolDeiBand";
-import CraftSection from "@/components/CraftSection";
-import SiteFooter from "@/components/SiteFooter";
+import { getSiteData } from "@/lib/store";
+import { GARDENS } from "@/lib/gardens";
+import GardenExperience from "@/components/GardenExperience";
+
+export const dynamic = "force-dynamic";
 
 export default function Home() {
+  const data = getSiteData();
+  const wordplays = data.wordplays.filter((w) => w.active).map((w) => w.text);
+  const taglines = Object.fromEntries(
+    GARDENS.map((g) => {
+      const t = data.taglines.find((x) => x.active && x.gardenId === g.id);
+      return [g.id, t?.text ?? g.wordplay];
+    }),
+  );
+  const prices = Object.fromEntries(
+    GARDENS.map((g) => [g.id, data.products[g.id]?.price ?? g.price]),
+  );
+  const activeMap = Object.fromEntries(
+    GARDENS.map((g) => [g.id, data.products[g.id]?.active !== false]),
+  );
+  const comments = data.comments
+    .filter((c) => c.active)
+    .map((c) => ({ name: c.name, text: c.text, gardenId: c.gardenId }));
+
   return (
-    <main className="grain min-h-screen overflow-x-clip">
-      <Masthead />
-      <Ticker />
-      <Hero />
-      <Lede />
-
-      {/* the catalogue */}
-      <section id="guldasta" className="border-t-2 border-ink/70 bg-paper2">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8 md:py-24">
-          <Reveal className="mb-12 text-center">
-            <p className="font-mono text-[10px] font-bold tracking-[0.3em] text-riso">
-              THE CATALOGUE — माल नज़र करो
-            </p>
-            <h2 className="mt-3 font-fraunces text-[clamp(2.1rem,5vw,3.8rem)] leading-[1.02] text-ink">
-              The Guldasta Collection
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl font-serif text-[15.5px] italic leading-relaxed text-inksoft">
-              Six blooms, currently in showcase. Each one is bent by hand, so no
-              two are ever identical — like phool, like people.{" "}
-              <span className="font-deva not-italic">एक-एक डंठल, एक-एक किस्सा।</span>
-            </p>
-          </Reveal>
-
-          <CatalogueGrid limit={6} />
-
-          <Reveal className="mt-12 text-center">
-            <a
-              href="/shop"
-              className="rule font-mono text-[11px] font-bold tracking-[0.22em] text-ink transition-colors hover:text-riso"
-            >
-              SEE ALL SIX + CUSTOM ORDERS →
-            </a>
-          </Reveal>
-        </div>
-      </section>
-
-      <WordGarden />
-      <PhoolDeiBand />
-      <CraftSection />
-      <SiteFooter />
+    <main>
+      <GardenExperience
+        wordplays={wordplays}
+        taglines={taglines}
+        prices={prices}
+        activeMap={activeMap}
+        comments={comments}
+        settings={{
+          whatsapp: data.settings.whatsapp,
+          instagram: data.settings.instagram,
+          announcement: data.settings.announcement,
+        }}
+      />
     </main>
   );
 }

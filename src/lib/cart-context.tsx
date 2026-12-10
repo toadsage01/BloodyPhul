@@ -9,12 +9,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { SHIPPING, inr } from "./config";
-import { bySlug } from "./products";
+import { GARDENS } from "./gardens";
+import { inr } from "./config";
 import CartDrawer from "@/components/CartDrawer";
 import CartToast from "@/components/CartToast";
 
-export type CartItem = { slug: string; variantId: string; qty: number };
+export type CartItem = { gardenId: string; qty: number };
 
 type ToastMsg = { id: number; title: string; detail: string };
 
@@ -24,10 +24,11 @@ type CartValue = {
   subtotal: number;
   shipping: number;
   total: number;
-  add: (slug: string, variantId: string, qty?: number) => void;
-  setQty: (slug: string, variantId: string, qty: number) => void;
-  remove: (slug: string, variantId: string) => void;
+  add: (gardenId: string, qty?: number) => void;
+  setQty: (gardenId: string, qty: number) => void;
+  remove: (gardenId: string) => void;
   clear: () => void;
+  priceOf: (gardenId: string) => number;
   open: boolean;
   setOpen: (v: boolean) => void;
   toast: ToastMsg | null;
@@ -35,9 +36,7 @@ type CartValue = {
 };
 
 const CartContext = createContext<CartValue | null>(null);
-
-const STORAGE_KEY = "bloodyphul.cart.v1";
-const VOICE_KEY = "bloodyphul.cart.voice";
+const STORAGE_KEY = "bloodyphul.cart.v2";
 
 function readCart(): CartItem[] {
   try {
@@ -46,19 +45,22 @@ function readCart(): CartItem[] {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
-      (i) =>
-        i &&
-        typeof i.slug === "string" &&
-        typeof i.variantId === "string" &&
-        typeof i.qty === "number" &&
-        i.qty > 0,
+      (i) => i && typeof i.gardenId === "string" && typeof i.qty === "number" && i.qty > 0,
     );
   } catch {
     return [];
   }
 }
 
-export function CartProvider({ children }: { children: ReactNode }) {
+export function CartProvider({
+  children,
+  prices,
+  activeMap,
+}: {
+  children: ReactNode;
+  prices: Record<string, number>;
+  activeMap: Record<string, boolean>;
+}) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [open, setOpen] = useState(false);
@@ -75,7 +77,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
-      /* private mode: cart lives in memory */
+      /* private mode */
     }
   }, [items, hydrated]);
 
@@ -87,57 +89,47 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const notify = useCallback((title: string, detail: string) => {
     if (timer.current) clearTimeout(timer.current);
-    const msg = { id: Date.now(), title, detail };
-    setToast(msg);
-    timer.current = setTimeout(() => setToast(null), 2600);
+    setToast({ id: Date.now(), title, detail });
+    timer.current = setTimeout(() => setToast(null), 2800);
   }, []);
 
   const add = useCallback(
-    (slug: string, variantId: string, qty = 1) => {
-      setItems((prev) => {
-        const found = prev.find((i) => i.slug === slug && i.variantId === variantId);
-        if (found) {
-          return prev.map((i) =>
-            i === found ? { ...i, qty: Math.min(99, i.qty + qty) } : i,
-          );
-        }
-        return [...prev, { slug, variantId, qty }];
-      });
-      const p = bySlug(slug);
-      const v = p?.variants.find((x) => x.id === variantId);
-      if (p && v) {
-        notify("Added to the basket", `${p.name} — ${v.label} · ${inr(v.price)}`);
+    (gardenId: string, qty = 1) => {
+      if (activeMap[gardenId] === false) {
+        notify("This one is resting", "She will bend it again soon — pick another bloom.");
+        return;
       }
+      setItems((prev) => {
+        const found = prev.find((i) => i.gardenId === gardenId);
+        if (found) return prev.map((i) => (i.gardenId === gardenId ? { ...i, qty: Math.min(20, i.qty + qty) } : i));
+        return [...prev, { gardenId, qty }];
+      });
+      const g = GARDENS.find((x) => x.id === gardenId);
+      if (g) notify("Added to the basket", `${g.name} bouquet · ${inr(prices[g.id] ?? g.price)}`);
     },
-    [notify],
+    [notify, prices, activeMap],
   );
 
-  const setQty = useCallback((slug: string, variantId: string, qty: number) => {
+  const setQty = useCallback((gardenId: string, qty: number) => {
     setItems((prev) =>
-      prev.map((i) =>
-        i.slug === slug && i.variantId === variantId
-          ? { ...i, qty: Math.max(1, Math.min(99, qty)) }
-          : i,
-      ),
+      prev.map((i) => (i.gardenId === gardenId ? { ...i, qty: Math.max(1, Math.min(20, qty)) } : i)),
     );
   }, []);
 
-  const remove = useCallback((slug: string, variantId: string) => {
-    setItems((prev) =>
-      prev.filter((i) => !(i.slug === slug && i.variantId === variantId)),
-    );
+  const remove = useCallback((gardenId: string) => {
+    setItems((prev) => prev.filter((i) => i.gardenId !== gardenId));
   }, []);
 
   const clear = useCallback(() => setItems([]), []);
 
   const subtotal = items.reduce((sum, i) => {
-    const p = bySlug(i.slug);
-    const v = p?.variants.find((x) => x.id === i.variantId);
-    return sum + (v ? v.price * i.qty : 0);
+    const g = GARDENS.find((x) => x.id === i.gardenId);
+    if (!g) return sum;
+    return sum + (prices[g.id] ?? g.price) * i.qty;
   }, 0);
 
   const count = items.reduce((n, i) => n + i.qty, 0);
-  const shipping = count === 0 ? 0 : subtotal >= SHIPPING.freeOver ? 0 : SHIPPING.flat;
+  const shipping = count === 0 ? 0 : subtotal >= 999 ? 0 : 99;
 
   return (
     <CartContext.Provider
@@ -151,6 +143,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setQty,
         remove,
         clear,
+        priceOf: (id: string) => {
+          const g = GARDENS.find((x) => x.id === id);
+          return g ? prices[g.id] ?? g.price : 0;
+        },
         open,
         setOpen,
         toast,

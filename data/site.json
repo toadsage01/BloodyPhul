@@ -1,0 +1,220 @@
+{
+  "wordplays": [
+    {
+      "id": "6ep34vk",
+      "text": "Phool, not fools.",
+      "tone": "english",
+      "active": true
+    },
+    {
+      "id": "7uz5ove",
+      "text": "फूल है, fool नहीं।",
+      "tone": "hinglish",
+      "active": true
+    },
+    {
+      "id": "evv6s4q",
+      "text": "Sadabahar — isko season nahi hota.",
+      "tone": "hinglish",
+      "active": true
+    },
+    {
+      "id": "qab50xv",
+      "text": "Gulab jaisa — gussa nahi, bas khushboo.",
+      "tone": "hinglish",
+      "active": true
+    },
+    {
+      "id": "qpp486o",
+      "text": "A rose a day keeps the grey away.",
+      "tone": "english",
+      "active": true
+    },
+    {
+      "id": "ghq2cp0",
+      "text": "सूरजमुखी ने सूरज का पीछा छोड़ दिया — अब वही सूरज है।",
+      "tone": "hindi",
+      "active": true
+    },
+    {
+      "id": "hw33tm3",
+      "text": "Two lips, one smile.",
+      "tone": "english",
+      "active": true
+    },
+    {
+      "id": "tjbtv79",
+      "text": "Murjhane ka tension — bye-bye.",
+      "tone": "hinglish",
+      "active": true
+    },
+    {
+      "id": "9n9x06f",
+      "text": "हर मौसम, हर फूल।",
+      "tone": "hindi",
+      "active": true
+    },
+    {
+      "id": "yu8ctm4",
+      "text": "Made for the phuls.",
+      "tone": "english",
+      "active": true
+    },
+    {
+      "id": "0mxa1wc",
+      "text": "No water, no drama — bas phool.",
+      "tone": "hinglish",
+      "active": true
+    },
+    {
+      "id": "53062ka",
+      "text": "Guldasta with a guarantee: kabhi murjhaaye nahi.",
+      "tone": "hinglish",
+      "active": true
+    }
+  ],
+  "taglines": [
+    {
+      "id": "t85mcq8",
+      "gardenId": "sunflower",
+      "text": "Dhoop ghar le aao — jo kabhi chhup na jaye.",
+      "active": true
+    },
+    {
+      "id": "78z08mx",
+      "gardenId": "rose",
+      "text": "Gulab jaisa — gussa nahi, bas khushboo.",
+      "active": true
+    },
+    {
+      "id": "izrb5yr",
+      "gardenId": "tulip",
+      "text": "Do lips, one smile — basant ka pehla khit.",
+      "active": true
+    },
+    {
+      "id": "j5lz2jb",
+      "gardenId": "lily",
+      "text": "Chandni jo kabhi set na ho.",
+      "active": true
+    },
+    {
+      "id": "8atkmx1",
+      "gardenId": "gerbera",
+      "text": "Har din ki badi si muskaan.",
+      "active": true
+    },
+    {
+      "id": "0m3l8w7",
+      "gardenId": "daisy",
+      "text": "Simple si, seedhi si — daisy si.",
+      "active": true
+    },
+    {
+      "id": "eltco26",
+      "gardenId": "jasmine",
+      "text": "Chameli ki khushboo, bina jhad ke.",
+      "active": true
+    },
+    {
+      "id": "utbuvrp",
+      "gardenId": "lavender",
+      "text": "Sukoon, purple mein.",
+      "active": true
+    },
+    {
+      "id": "m7qofhb",
+      "gardenId": "peony",
+      "text": "Gulabo ki tarah, full ruffled.",
+      "active": true
+    },
+    {
+      "id": "1r6xpqs",
+      "gardenId": "orchid",
+      "text": "Thoda exotic, thoda ghar ki taraf.",
+      "active": true
+    }
+  ],
+  "comments": [
+    {
+      "id": "03qq0ov",
+      "name": "Aisha, Delhi",
+      "text": "Bought the sunflower bouquet for my mother. She watered it for a week before she believed it.",
+      "gardenId": "sunflower",
+      "active": true
+    },
+    {
+      "id": "2in7x5s",
+      "name": "Rohan, Dehradun",
+      "text": "Mere desk ka constellation. Zero maintenance, full drama.",
+      "gardenId": "lily",
+      "active": true
+    },
+    {
+      "id": "gr3v9c4",
+      "name": "Simran, Chandigarh",
+      "text": "The newsprint wrap smells like my grandmother's market. That alone is worth it.",
+      "gardenId": "rose",
+      "active": true
+    }
+  ],
+  "products": {
+    "sunflower": {
+      "id": "sunflower",
+      "price": 1299,
+      "active": true
+    },
+    "rose": {
+      "id": "rose",
+      "price": 1499,
+      "active": true
+    },
+    "tulip": {
+      "id": "tulip",
+      "price": 1399,
+      "active": true
+    },
+    "lily": {
+      "id": "lily",
+      "price": 1699,
+      "active": true
+    },
+    "gerbera": {
+      "id": "gerbera",
+      "price": 1199,
+      "active": true
+    },
+    "daisy": {
+      "id": "daisy",
+      "price": 1099,
+      "active": true
+    },
+    "jasmine": {
+      "id": "jasmine",
+      "price": 999,
+      "active": true
+    },
+    "lavender": {
+      "id": "lavender",
+      "price": 1299,
+      "active": true
+    },
+    "peony": {
+      "id": "peony",
+      "price": 1899,
+      "active": true
+    },
+    "orchid": {
+      "id": "orchid",
+      "price": 2099,
+      "active": true
+    }
+  },
+  "settings": {
+    "announcement": "Free delivery over ₹999 · every order confirmed on WhatsApp",
+    "whatsapp": "910000000000",
+    "instagram": "bloody.phool",
+    "checkoutNote": "Dummy sample rates for now — she confirms the real price on WhatsApp before you pay.",
+    "cursorDefault": "sunflower"
+  }
+}

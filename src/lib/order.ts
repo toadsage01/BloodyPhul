@@ -1,6 +1,4 @@
-import { BRAND, SHIPPING, inr } from "./config";
-import { bySlug } from "./products";
-import type { CartItem } from "./cart-context";
+export type OrderLine = { name: string; qty: number; price: number };
 
 export type Customer = {
   name: string;
@@ -10,30 +8,21 @@ export type Customer = {
   note: string;
 };
 
-export const orderLines = (items: CartItem[]) =>
-  items.map((i) => {
-    const p = bySlug(i.slug);
-    const v = p?.variants.find((x) => x.id === i.variantId);
-    if (!p || !v) return null;
-    return `${i.qty} x ${p.name} — ${v.label} (${inr(v.price)})`;
-  });
-
-export const buildOrderMessage = (
-  items: CartItem[],
+export function buildOrderMessage(
+  lines: OrderLine[],
   subtotal: number,
   shipping: number,
   total: number,
   customer: Customer,
-) => {
-  const lines = orderLines(items).filter(Boolean);
+): string {
   return [
-    `Namaste ${BRAND.name}! I would like to order:`,
+    "Namaste Bloody Phool! I would like to order:",
     "",
-    ...lines,
+    ...lines.map((l) => `${l.qty} x ${l.name} — ₹${(l.price * l.qty).toLocaleString("en-IN")}`),
     "",
-    `Subtotal: ${inr(subtotal)}`,
-    `Delivery: ${shipping === 0 ? "FREE" : inr(shipping)}`,
-    `Total: ${inr(total)}`,
+    `Subtotal: ₹${subtotal.toLocaleString("en-IN")}`,
+    `Delivery: ${shipping === 0 ? "FREE" : `₹${shipping}`}`,
+    `Total: ₹${total.toLocaleString("en-IN")}`,
     "",
     `Name: ${customer.name}`,
     `Phone: ${customer.phone}`,
@@ -46,6 +35,4 @@ export const buildOrderMessage = (
   ]
     .filter((l) => l !== "")
     .join("\n");
-};
-
-export const freeOverNote = SHIPPING.note;
+}

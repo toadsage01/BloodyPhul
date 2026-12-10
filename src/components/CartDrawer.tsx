@@ -2,14 +2,12 @@
 
 import { useEffect } from "react";
 import { useCart } from "@/lib/cart-context";
-import { PRODUCTS } from "@/lib/products";
-import { useVoice } from "@/components/VoiceProvider";
+import { GARDENS } from "@/lib/gardens";
 import { inr, SHIPPING } from "@/lib/config";
-import { Flower } from "./Flower";
+import FlowerGlyph from "./FlowerGlyph";
 
 export default function CartDrawer() {
   const cart = useCart();
-  const { t } = useVoice();
 
   useEffect(() => {
     if (!cart.open) return;
@@ -25,7 +23,7 @@ export default function CartDrawer() {
   return (
     <div className={`fixed inset-0 z-[70] ${cart.open ? "" : "pointer-events-none"}`}>
       <div
-        className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${
+        className={`cart-backdrop transition-opacity duration-300 ${
           cart.open ? "opacity-100" : "opacity-0"
         }`}
         onClick={() => cart.setOpen(false)}
@@ -35,92 +33,87 @@ export default function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Basket"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col border-l-2 border-ink bg-paper transition-transform duration-300 ease-out sm:shadow-[-12px_0_40px_rgba(36,30,22,0.25)] ${
-          cart.open ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`cart-drawer ${cart.open ? "translate-x-0" : "translate-x-full"}`}
       >
-        {/* header */}
-        <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4">
-          <p className="font-mono text-[11px] font-bold tracking-[0.28em] text-ink">
-            {t("nav.basket")} — {cart.count} {cart.count === 1 ? "STEM" : "STEMS"}
+        <div className="flex items-center justify-between border-b border-line px-6 py-5">
+          <p className="font-display text-[20px] font-bold text-ink">
+            Basket
+            <span className="ml-2 font-mono text-[10px] tracking-[0.2em] text-muted">
+              {cart.count} {cart.count === 1 ? "BOUQUET" : "BOUQUETS"}
+            </span>
           </p>
           <button
             onClick={() => cart.setOpen(false)}
-            className="font-mono text-[11px] tracking-[0.2em] text-inksoft transition-colors hover:text-riso"
+            className="text-[11px] font-semibold tracking-[0.2em] text-muted uppercase hover:text-crimson"
           >
-            {t("cart.close")} ✕
+            Close ✕
           </button>
         </div>
 
-        {/* body */}
         {cart.items.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
-            <Flower className="h-16 w-16 text-sunflower" />
-            <p className="font-fraunces text-2xl italic leading-tight text-ink">
-              {t("cart.empty")}
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
+            <FlowerGlyph type="sunflower" size={54} />
+            <p className="font-display text-2xl italic text-ink">Empty basket, empty life.</p>
+            <p className="text-[13px] leading-relaxed text-muted">
+              Fix that — pick a garden and add its bouquet.
             </p>
             <a
               href="/shop"
               onClick={() => cart.setOpen(false)}
-              className="stamp-border bg-ink px-5 py-2.5 font-mono text-[11px] font-bold tracking-[0.2em] text-paper transition-transform hover:-rotate-1"
+              className="rounded-full border border-ink bg-ink px-5 py-2.5 text-[10px] font-semibold tracking-[0.18em] text-paper uppercase"
             >
-              {t("cart.continue")} →
+              Browse the ten
             </a>
           </div>
         ) : (
           <>
-            <ul className="flex-1 overflow-y-auto px-5 py-4">
+            <ul className="flex-1 overflow-y-auto px-6 py-3">
               {cart.items.map((i) => {
-                const p = PRODUCTS.find((x) => x.slug === i.slug);
-                const v = p?.variants.find((x) => x.id === i.variantId);
-                if (!p || !v) return null;
+                const g = GARDENS.find((x) => x.id === i.gardenId);
+                if (!g) return null;
+                const unit = cart.priceOf(i.gardenId);
                 return (
-                  <li
-                    key={`${i.slug}-${i.variantId}`}
-                    className="flex gap-3 border-b border-dashed border-ink/30 py-3 last:border-0"
-                  >
+                  <li key={i.gardenId} className="cart-row">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={p.photo}
-                      alt={p.alt}
-                      className="h-20 w-16 border border-ink/40 object-cover"
+                      src={g.photo}
+                      alt={g.name}
+                      className="h-[74px] w-[62px] rounded-lg border border-line object-cover"
                     />
                     <div className="flex min-w-0 flex-1 flex-col">
-                      <p className="truncate font-fraunces text-[17px] leading-tight text-ink">
-                        {p.name}
+                      <p className="font-display text-[16px] font-semibold leading-tight text-ink">
+                        {g.name}
                       </p>
-                      <p className="font-mono text-[9.5px] tracking-[0.12em] text-inksoft">
-                        {v.label.toUpperCase()} · n°{p.no}
-                      </p>
+                      <p className="font-deva text-[12px] text-muted">{g.hindi} bouquet</p>
                       <div className="mt-auto flex items-center justify-between pt-1.5">
-                        <div className="flex items-center border border-ink/50">
+                        <div className="flex items-center rounded-full border border-ink/30">
                           <button
-                            onClick={() => cart.setQty(i.slug, i.variantId, i.qty - 1)}
+                            onClick={() => cart.setQty(i.gardenId, i.qty - 1)}
+                            className="px-2.5 py-0.5 text-[13px] text-ink hover:bg-ink hover:text-paper"
                             aria-label="decrease quantity"
-                            className="px-2 py-0.5 font-mono text-sm text-ink hover:bg-ink hover:text-paper"
                           >
                             −
                           </button>
-                          <span className="min-w-[26px] text-center font-mono text-[11px] text-ink">
+                          <span className="min-w-[24px] text-center font-mono text-[11px] text-ink">
                             {i.qty}
                           </span>
                           <button
-                            onClick={() => cart.setQty(i.slug, i.variantId, i.qty + 1)}
+                            onClick={() => cart.setQty(i.gardenId, i.qty + 1)}
+                            className="px-2.5 py-0.5 text-[13px] text-ink hover:bg-ink hover:text-paper"
                             aria-label="increase quantity"
-                            className="px-2 py-0.5 font-mono text-sm text-ink hover:bg-ink hover:text-paper"
                           >
                             +
                           </button>
                         </div>
-                        <p className="font-mono text-[12px] font-bold text-ink">
-                          {inr(v.price * i.qty)}
+                        <p className="font-mono text-[12px] font-semibold text-ink">
+                          {inr(unit * i.qty)}
                         </p>
                       </div>
                     </div>
                     <button
-                      onClick={() => cart.remove(i.slug, i.variantId)}
-                      aria-label={`${t("cart.remove")} ${p.name}`}
-                      className="self-start font-mono text-[11px] text-inksoft transition-colors hover:text-riso"
+                      onClick={() => cart.remove(i.gardenId)}
+                      aria-label={`Remove ${g.name}`}
+                      className="self-start text-[10px] tracking-[0.14em] text-muted uppercase hover:text-crimson"
                     >
                       ✕
                     </button>
@@ -129,44 +122,41 @@ export default function CartDrawer() {
               })}
             </ul>
 
-            {/* totals */}
-            <div className="border-t-2 border-ink bg-paper2 px-5 py-4">
-              <dl className="space-y-1.5 font-mono text-[11px] tracking-[0.12em] text-inksoft">
+            <div className="border-t border-line bg-cream/60 px-6 py-4">
+              <dl className="space-y-1.5 font-mono text-[11px] tracking-[0.08em] text-muted">
                 <div className="flex justify-between">
-                  <dt>{t("cart.subtotal")}</dt>
+                  <dt>Subtotal</dt>
                   <dd className="text-ink">{inr(cart.subtotal)}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt>{t("cart.shipping")}</dt>
+                  <dt>Delivery</dt>
                   <dd className="text-ink">
-                    {cart.shipping === 0 ? t("cart.free") : inr(cart.shipping)}
+                    {cart.shipping === 0 ? "FREE" : inr(cart.shipping)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-ink/30 pt-2 text-[13px] font-bold text-ink">
-                  <dt>{t("cart.total")}</dt>
+                <div className="flex justify-between border-t border-line pt-2 text-[12px] font-semibold text-ink">
+                  <dt>Total</dt>
                   <dd>{inr(cart.total)}</dd>
                 </div>
               </dl>
-              <p className="mt-2 font-mono text-[9px] leading-[1.6] tracking-[0.08em] text-inksoft">
+              <p className="mt-2 text-[9.5px] leading-[1.6] tracking-[0.06em] text-muted">
                 {cart.shipping > 0 && cart.subtotal < SHIPPING.freeOver
-                  ? `Free delivery over ${inr(SHIPPING.freeOver)} — add ${inr(SHIPPING.freeOver - cart.subtotal)} more. `
+                  ? `Add ${inr(SHIPPING.freeOver - cart.subtotal)} more for free delivery. `
                   : "Delivery free. "}
-                Confirmed on WhatsApp before you pay.
+                Every order is confirmed on WhatsApp before you pay.
               </p>
               <a
                 href="/checkout"
                 onClick={() => cart.setOpen(false)}
-                className="stamp-border mt-4 block bg-ink px-5 py-3 text-center font-mono text-[11.5px] font-bold tracking-[0.2em] text-paper transition-transform hover:-rotate-1"
+                className="mt-4 block rounded-full bg-ink px-5 py-3 text-center text-[11px] font-semibold tracking-[0.16em] text-paper uppercase transition-colors hover:bg-crimson"
               >
-                {t("cart.checkout")} →
+                Send order on WhatsApp →
               </a>
               <button
-                onClick={() => {
-                  cart.clear();
-                }}
-                className="mt-3 w-full text-center font-mono text-[9.5px] tracking-[0.18em] text-inksoft underline-offset-4 hover:text-riso hover:underline"
+                onClick={() => cart.clear()}
+                className="mt-3 w-full text-center text-[9px] tracking-[0.16em] text-muted uppercase hover:text-crimson"
               >
-                EMPTY THE BASKET
+                Empty the basket
               </button>
             </div>
           </>
