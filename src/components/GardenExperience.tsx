@@ -76,6 +76,7 @@ export default function GardenExperience({
           active={activeMap[g.id] !== false}
           onPhoto={() => setPhoto(g)}
           showHint={i === 0}
+          announcement={i === 0 ? settings.announcement : undefined}
         />
       ))}
 

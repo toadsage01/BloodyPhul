@@ -14,6 +14,7 @@ export default function GardenSection({
   active,
   onPhoto,
   showHint,
+  announcement,
 }: {
   g: Garden;
   index: number;
@@ -23,6 +24,7 @@ export default function GardenSection({
   active: boolean;
   onPhoto: () => void;
   showHint?: boolean;
+  announcement?: string;
 }) {
   const cart = useCart();
   const soldOut = !active;
@@ -35,6 +37,11 @@ export default function GardenSection({
           className={`garden-copy ${isActive ? "is-in" : ""}`}
           style={{ ["--petal-color" as string]: g.colors.petal }}
         >
+          {announcement && (
+            <p className="mb-4 inline-block rounded-full border border-ink/25 bg-white/60 px-4 py-1.5 text-[9.5px] font-semibold tracking-[0.18em] text-ink uppercase">
+              {announcement}
+            </p>
+          )}
           <p className="garden-overline">
             Garden {g.no} / 10 · {g.hindi}
           </p>

@@ -16,7 +16,6 @@ export default function QuickView({
 }) {
   const cart = useCart();
   const price = cart.priceOf(g.id);
-  const active = cart.items.some((i) => i.gardenId === g.id);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -66,14 +65,10 @@ export default function QuickView({
           <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
             <p className="font-display text-[20px] font-bold text-ink">{inr(price)}</p>
             <button
-              onClick={() => {
-                cart.add(g.id, 1);
-                onClose();
-              }}
-              disabled={active}
-              className="rounded-full bg-ink px-5 py-2.5 text-[10px] font-semibold tracking-[0.18em] text-paper uppercase transition-transform hover:-rotate-1 disabled:opacity-50"
+              onClick={() => cart.add(g.id, 1)}
+              className="rounded-full bg-ink px-5 py-2.5 text-[10px] font-semibold tracking-[0.18em] text-paper uppercase transition-transform hover:-rotate-1"
             >
-              {active ? "In the basket" : "Add the bouquet"}
+              Add the bouquet — {inr(price)}
             </button>
           </div>
           <p className="mt-3 text-[9px] tracking-[0.12em] text-muted">

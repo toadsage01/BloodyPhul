@@ -1,47 +1,42 @@
-import Masthead from "@/components/Masthead";
-import Ticker from "@/components/Ticker";
-import SiteFooter from "@/components/SiteFooter";
-import { Flower } from "@/components/Flower";
+import FlowerGlyph from "@/components/FlowerGlyph";
 
 export default function NotFound() {
   return (
-    <main className="grain min-h-screen overflow-x-clip">
-      <Masthead />
-      <Ticker />
-      <section className="mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-8 md:py-28">
-        <div className="flex items-center gap-4">
-          <Flower className="h-14 w-14 text-sunflower" />
-          <span className="font-groovy text-[clamp(3rem,9vw,6rem)] leading-none text-crimson">
+    <main className="grid min-h-screen place-items-center bg-paper px-6 text-center">
+      <div>
+        <div className="flex items-center justify-center gap-3">
+          <FlowerGlyph type="sunflower" size={44} />
+          <span className="font-deva text-[clamp(2.6rem,7vw,4.6rem)] font-bold leading-none text-crimson">
             फूल!
           </span>
-          <Flower className="h-14 w-14 text-lilac" />
+          <FlowerGlyph type="jasmine" size={40} />
         </div>
-        <p className="mt-4 font-mono text-[10px] font-bold tracking-[0.3em] text-riso">
-          ERROR 404 — THE PAGE WILTED
+        <p className="mt-4 text-[10px] font-semibold tracking-[0.3em] text-muted uppercase">
+          Error 404 — this page wilted
         </p>
-        <h1 className="mt-4 font-fraunces text-[clamp(1.9rem,4.4vw,3rem)] leading-tight text-ink">
-          This page dropped a petal.
+        <h1 className="mt-3 font-display text-[clamp(1.8rem,4vw,2.6rem)] font-bold text-ink">
+          Nothing grows here.
         </h1>
-        <p className="mt-3 max-w-md font-serif text-[15px] leading-[1.8] text-inksoft">
-          Whatever was here has been pressed, filed, or given to a threshold in
-          Chaitra. The guldasta, however, is exactly where you left it.
+        <p className="mx-auto mt-3 max-w-md text-[13.5px] leading-relaxed text-muted">
+          The page you were looking for got pressed, filed, or handed to a
+          doorstep in Chaitra. The gardens, however, are exactly where you left
+          them.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-4">
           <a
-            href="/shop"
-            className="stamp-border bg-ink px-6 py-3 font-mono text-[11px] font-bold tracking-[0.2em] text-paper transition-transform hover:-rotate-1"
+            href="/"
+            className="rounded-full bg-ink px-6 py-3 text-[10px] font-semibold tracking-[0.18em] text-paper uppercase transition-transform hover:-rotate-1"
           >
-            BACK TO THE GULDASTA →
+            Back to the gardens
           </a>
           <a
-            href="/"
-            className="rule font-mono text-[11px] font-bold tracking-[0.2em] text-ink transition-colors hover:text-riso"
+            href="/shop"
+            className="rounded-full border border-ink px-6 py-3 text-[10px] font-semibold tracking-[0.18em] text-ink uppercase hover:bg-cream"
           >
-            HOME
+            Shop all ten
           </a>
         </div>
-      </section>
-      <SiteFooter />
+      </div>
     </main>
   );
 }

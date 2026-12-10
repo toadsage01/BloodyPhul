@@ -1,63 +1,93 @@
-# Bloody Phool — फूल जो मुरझाएँ नहीं
+# Bloody Phool — v3 · The Garden Shop
 
-The official showcase site for **Bloody Phool (Bl✿✿dy! फूल)** — handmade flowers
-made from recycled plastic fibre, bent petal by petal in Uttarakhand.
-*Made for the phuls. Phool, not fools.*
+**Scroll through ten 3D chenille flower gardens. Click a bouquet to add it. Send the order on WhatsApp.**
 
-## The concept — "The Daily Phool"
+A consumer-first rebuild of bloodyphul — clean, bold, playful — built around ten
+popular flowers and their colours. This branch (`v3-gardens`) replaces the
+v0.2 editorial folio (preserved on `main`) with a mesmerising shopping
+experience.
 
-The site is a vintage newspaper that never wilts. It fuses three things from
-the brand's own world:
+## The experience
 
-1. **The newspaper wrap** — every bouquet ships wrapped in newspaper-print
-   paper with a red ribbon, so the site itself reads like a paper: masthead,
-   dateline (`अंक №01 · CHAITRA SANKRANTI SPECIAL`), a four-language ticker,
-   and classified ads that sell.
-2. **The field-notes editorial** (the Phooldei poster she loved) — coordinates,
-   weather, elevation chips frame the hero; Phool Dei is folded in as the
-   brand's origin myth: *Bloody Phool is Phool Dei that lasts all 12 months.*
-3. **The groovy guldasta posters** — Shrikhand (Latin) + Modak (Devanagari)
-   recreate the fat vintage lettering with flowers replacing the "o"s.
+1. **Loading bloom** — a fuzzy fibre flower draws itself in (soft-textured, not
+   paper-cut) with a growing-garden progress bar. Shows once per session.
+2. **Ten gardens in 3D** (`Garden3D.tsx`, react-three-fiber) — scrolling walks
+   the camera down a path through ten garden stations, one per flower:
+   sunflower, rose, tulip, lily, gerbera, daisy, jasmine, lavender, peony,
+   orchid. Each garden tints the page background, dial and accents with the
+   flower's colour world. Flowers are instanced meshes with a velvet-sheen
+   material + noise bump to fake the chenille fuzz.
+3. **The bouquet** — every garden holds a floating bouquet of its own flower,
+   wrapped in that flower's paper with its own ribbon. Click it (or the ADD
+   button) → it lands in the basket.
+4. **Camera dial** — scroll lines on the right edge, one per garden; the active
+   line grows and shows the flower's name.
+5. **The basket ribbon** — a floating pill on the right edge (between middle
+   and bottom) with the running total, styled with a ribbon edge. Opens a
+   drawer with quantities, totals and a WhatsApp order.
+6. **Flower cursor** — the cursor is a flower: sunflower, jasmine or lily,
+   picked in the hamburger menu, remembered per visitor.
+7. **Wordplay, in EN / Hindi / Hinglish** — rolls in the top ticker and under
+   every garden name, all editable from the admin portal.
 
-Wordplay runs across **English · हिन्दी · ਪੰਜਾਬੀ · गढ़वली** (Phool Dei folk
-song, phulkari spirit, gulab-jamun jokes, murjhapan warranty).
+## The admin portal (`/admin`)
+
+A single-file JSON store (`data/site.json`, created on first run) + `GET/POST
+/api/cms`. The owner can, without touching code:
+
+- **Wordplay** — add, edit, pause ("Live/Paused" = used in the site), delete;
+  tag each line english / hinglish / hindi.
+- **Tag lines** — one per garden or site-wide; pause/resume.
+- **Comments** — the "phool talk" band on the home page.
+- **Bouquets** — price per bouquet (dummy rates today) + pause a flower from
+  sale everywhere.
+- **Settings** — announcement, WhatsApp number, Instagram handle, checkout
+  note, default cursor flower.
+
+Changes show on the site on reload (both home and shop read the store
+server-side).
+
+## Commerce model
+
+- Prices are **dummy sample rates** (₹999–₹2,099) — set the real ones in
+  Admin → Bouquets.
+- No online payment: the checkout composes a WhatsApp order message
+  (name/phone/address/pincode/note + lines + totals). She confirms, then you
+  pay. WhatsApp number is a placeholder until set in Admin → Settings.
+
+## Product photos
+
+`public/images/products/*.webp` — a mix of web-sourced chenille/pipe-cleaner
+craft photos and AI studio renders (marked in git history). **Replace them
+with real photos of the actual pieces before launch** — same filenames, no
+code changes needed.
 
 ## Stack
 
-- Next.js 16 (App Router, static prerender) + Tailwind CSS 4
-- Fonts self-hosted via `next/font`: Shrikhand, Modak, Newsreader,
-  Courier Prime, Noto Sans Gurmukhi, Tiro Devanagari Hindi
-- No database — the catalogue lives in `src/lib/products.ts`
+- Next.js 16 (App Router) + Tailwind CSS 4
+- react-three-fiber + three for the gardens (instanced fields, scroll-driven
+  camera rig)
+- Fonts: Bricolage Grotesque (display) · Instrument Sans (body) · Baloo 2
+  (Devanagari wordplay)
+- File-backed CMS at `data/site.json` via `/api/cms`
 
 ## Run
 
 ```bash
 bun install
-bun run dev      # http://localhost:3000
-bun run build    # static production build
+bun run build && bun run start   # production — recommended; the preview serves this
+bun run dev                      # dev server (HMR websocket may be blocked by sandbox gateways)
 ```
 
 ## Placeholders the owner must fill
 
-| Where | What | File |
-|---|---|---|
-| WhatsApp number `910000000000` | real number | `src/components/Catalogue.tsx`, `src/components/SiteFooter.tsx` |
-| Instagram handle `bloody.phool` | real handle | same files |
-| `metadataBase` domain | real URL | `src/app/layout.tsx` |
-| Prices | deliberately omitted — "RATE PUCHHO" enquire buttons until pricing is finalised | `src/lib/products.ts` |
-| Gerbera photo | currently an AI studio render (`product-gerbera-ai.webp`) — replace with a real photo | `public/images/` |
-
-## Product catalogue (current 6)
-
-n°1 Surajmukhi / Sunflower · n°2 Gulab / Rose · n°3 Tulip ·
-n°4 Kumudini / Lily & Lavender · n°5 Sadabahar (the brand flower) ·
-n°6 Gerbera — each with variants (bouquet, stem, keychain…).
-
-## Concept visuals
-
-`docs/concepts/` — early art-direction studies: seed-packet poster, Phooldei
-capsule poster, newspaper-wrap packaging.
+| What | Where |
+|---|---|
+| WhatsApp number | Admin → Settings (or `data/site.json`) |
+| Instagram handle | Admin → Settings |
+| Real product photos | `public/images/products/*.webp` |
+| Real prices | Admin → Bouquets |
 
 ---
 
-दिल से बना · ਦਿਲ ਨਾਲ ਬਣੀ · made in Uttarakhand
+Phool, not fools. · 30°43′N · 79°36′E
