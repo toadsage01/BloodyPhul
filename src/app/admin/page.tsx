@@ -23,6 +23,16 @@ export default function AdminPage() {
   const [tab, setTab] = useState<Tab>("wordplays");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [adminKey, setAdminKey] = useState<string | null>(null);
+  const [keyDraft, setKeyDraft] = useState("");
+
+  useEffect(() => {
+    try {
+      setAdminKey(localStorage.getItem("bp-admin-key"));
+    } catch {
+      setAdminKey("");
+    }
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -49,9 +59,19 @@ export default function AdminPage() {
       try {
         const r = await fetch("/api/cms", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: { "content-type": "application/json", "x-admin-key": adminKey ?? "" },
           body: JSON.stringify(body),
         });
+        if (r.status === 401) {
+          try {
+            localStorage.removeItem("bp-admin-key");
+          } catch {
+            /* noop */
+          }
+          setAdminKey(null);
+          flash("That key was refused — enter it again.");
+          return;
+        }
         const j = (await r.json()) as { ok: boolean; data?: SiteData; error?: string };
         if (j.ok && j.data) {
           setData(j.data);
@@ -65,8 +85,52 @@ export default function AdminPage() {
         setBusy(false);
       }
     },
-    [],
+    [adminKey],
   );
+
+  if (!adminKey) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-paper">
+        <form
+          className="w-[min(92vw,380px)] rounded-3xl border border-line bg-white p-8"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const k = keyDraft.trim();
+            if (!k) return;
+            try {
+              localStorage.setItem("bp-admin-key", k);
+            } catch {
+              /* private mode */
+            }
+            setAdminKey(k);
+          }}
+        >
+          <FlowerGlyph type="sunflower" size={40} />
+          <p className="mt-4 font-display text-[20px] font-extrabold lowercase tracking-tight text-ink">
+            the control room
+          </p>
+          <p className="mt-1 text-[12px] leading-relaxed text-muted">
+            Enter the admin key to open the levers. She keeps it in the site
+            settings — <span className="font-mono">BP_ADMIN_KEY</span>.
+          </p>
+          <input
+            type="password"
+            value={keyDraft}
+            onChange={(e) => setKeyDraft(e.target.value)}
+            placeholder="admin key"
+            autoFocus
+            className="mt-5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-[14px] text-ink outline-none focus:border-ink"
+          />
+          <button
+            type="submit"
+            className="mt-3 w-full rounded-xl bg-ink px-4 py-3 text-[10px] font-semibold tracking-[0.2em] text-paper uppercase"
+          >
+            Unlock
+          </button>
+        </form>
+      </main>
+    );
+  }
 
   if (!data) {
     return (

@@ -14,6 +14,7 @@ import {
 } from "react";
 import * as THREE from "three";
 import { GARDENS, type Garden } from "@/lib/gardens";
+import { gardenScrollState } from "@/lib/scroll";
 import { useCart } from "@/lib/cart-context";
 
 const SPACING = 30;
@@ -229,8 +230,12 @@ function Bouquet({ g, onAdd }: { g: Garden; onAdd: () => void }) {
       onPointerOver={(e) => {
         e.stopPropagation();
         setHover(true);
+        document.body.style.cursor = "pointer";
       }}
-      onPointerOut={() => setHover(false)}
+      onPointerOut={() => {
+        setHover(false);
+        document.body.style.cursor = "";
+      }}
     >
       <instancedMesh ref={petals} args={[undefined, undefined, petalCount]} frustumCulled={false}>
         <sphereGeometry args={[0.5, 12, 10]} />
@@ -307,7 +312,7 @@ function GardenStation({ g, index }: { g: Garden; index: number }) {
 
 /* ------------------------------------------------------------------ camera */
 function CameraRig() {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const smooth = useRef(0);
   const mouse = useRef({ x: 0, y: 0 });
 
@@ -321,17 +326,19 @@ function CameraRig() {
   }, []);
 
   useFrame(() => {
-    const vh = window.innerHeight || 1;
-    const target = Math.min(
-      GARDENS.length - 1,
-      Math.max(0, window.scrollY / vh),
-    );
+    const ids = GARDENS.map((g) => g.id);
+    const { index, progress } = gardenScrollState(ids);
+    const target = index + progress;
     smooth.current += (target - smooth.current) * 0.075;
     const z = -smooth.current * SPACING;
-    camera.position.z = z + 8.4;
+    // narrow screens: pull back and up so the field frames beside the copy
+    const narrow = size.width / Math.max(1, size.height) < 0.8;
+    const pull = narrow ? 3.6 : 0;
+    const lift = narrow ? 0.7 : 0;
+    camera.position.z = z + 8.4 + pull;
     camera.position.x = mouse.current.x * 0.45;
-    camera.position.y = 2.15 - mouse.current.y * 0.12;
-    camera.lookAt(0.75, 1.2, z);
+    camera.position.y = 2.15 + lift - mouse.current.y * 0.12;
+    camera.lookAt(narrow ? 0.1 : 0.75, 1.2, z);
   });
   return null;
 }
@@ -341,7 +348,8 @@ export default function GardenCanvas() {
   return (
     <div className="garden-canvas" aria-hidden="true">
       <Canvas
-        dpr={[1, 1.8]}
+        dpr={[1, 1.75]}
+        performance={{ min: 0.5 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         camera={{ fov: 40, near: 0.1, far: 500, position: [0, 2.15, 8.4] }}
       >

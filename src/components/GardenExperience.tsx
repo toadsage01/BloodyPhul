@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GARDENS, type Garden } from "@/lib/gardens";
+import { gardenScrollState } from "@/lib/scroll";
 import GardenCanvas from "./Garden3D";
 import GardenSection from "./GardenSection";
 import GardenDial from "./GardenDial";
@@ -40,11 +41,8 @@ export default function GardenExperience({
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const idx = Math.min(
-          GARDENS.length - 1,
-          Math.max(0, Math.round(window.scrollY / (window.innerHeight || 1))),
-        );
-        setActive(GARDENS[idx]?.id ?? "sunflower");
+        const { index } = gardenScrollState(GARDENS.map((g) => g.id));
+        setActive(GARDENS[index]?.id ?? "sunflower");
       });
     };
     onScroll();
