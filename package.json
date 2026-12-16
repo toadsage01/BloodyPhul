@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "bun check"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -22,6 +23,7 @@
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.187.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "@types/bun": "latest"
   }
 }
