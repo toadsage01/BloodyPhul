@@ -9,7 +9,6 @@
     "typecheck": "bun check"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "next": "^16.0.0",
     "react": "^19.2.0",

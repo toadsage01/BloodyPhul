@@ -30,6 +30,12 @@ type CmsBody =
 const TONES: Tone[] = ["english", "hinglish", "hindi"];
 
 export async function POST(req: NextRequest) {
+  // tiny key gate — set BP_ADMIN_KEY in the environment; the admin page asks for it once
+  const expected = process.env.BP_ADMIN_KEY || "phool-admin";
+  if ((req.headers.get("x-admin-key") ?? "") !== expected) {
+    return NextResponse.json({ ok: false, error: "Wrong admin key" }, { status: 401 });
+  }
+
   let body: CmsBody;
   try {
     body = (await req.json()) as CmsBody;
